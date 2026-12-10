@@ -1,0 +1,61 @@
+S1: (88, 100)  S2: (88, 100)
+Category vectors: (88, 12)  Behaviour RDM: (88, 88)
+Categories: ['animate', 'inanim', 'human', 'nonhumani', 'body', 'face', 'natObj', 'artiObj', 'rand24', 'rand48', 'other48', 'monkeyape']
+animate=44, inanimate=44, faces=20, bodies=24, natural=23, artificial=21
+[saved] figures/fig_1A_mean_response.png
+Animate mean = 0.032 (SEM 0.043); Inanimate mean = -0.056 (SEM 0.036)
+Independent t-test (images):  t(86) = 1.56, p = 0.1215  -> not significant
+(Alternative) paired t-test (voxels): t(99) = 1.03, p = 0.3054
+[saved] figures/fig_1C_diff_per_voxel_S1.png
+Voxels preferring animate: 55, preferring inanimate: 45
+Mean difference across voxels = 0.088
+Voxels with p < .05 (uncorrected): 40 / 100; Bonferroni (p < .0005): 17 / 100
+S2: voxels preferring animate: 55, mean diff = 0.139
+Correlation of S1 and S2 difference profiles: r = 0.70, p = 4.11e-16
+(Note: in real fMRI, voxel k in S1 is not guaranteed to be the same brain location as voxel k in S2; a high r means the two subjects' voxel-wise preferences line up.)
+[saved] figures/fig_1D_diff_S1_vs_S2.png
+S1 leave-one-out accuracy: 0.955
+S1 train-half / test-half accuracy: 0.932 (train n=44, test n=44)
+S2 leave-one-out accuracy: 0.682
+Chance level = 0.50
+[saved] figures/fig_2B_coef_vs_diff_S2.png
+Correlation between SVM weights and mean differences (S2): r = 0.79, p = 1.4e-22
+--- S1
+animate vs inanimate         n=88  LOO accuracy = 0.955
+faces vs bodies              n=44  LOO accuracy = 0.750
+human vs non-human (animate) n=44  LOO accuracy = 0.386
+natural vs artificial        n=44  LOO accuracy = 0.386
+--- S2
+animate vs inanimate         n=88  LOO accuracy = 0.682
+faces vs bodies              n=44  LOO accuracy = 0.591
+human vs non-human (animate) n=44  LOO accuracy = 0.545
+natural vs artificial        n=44  LOO accuracy = 0.477
+[saved] figures/fig_2C_decoding.png
+[saved] figures/fig_2D_permutation.png
+Observed accuracy = 0.955; permutation p = 0.0010
+Train S1 -> test S2: 0.557;  Train S2 -> test S1: 0.500
+[saved] figures/fig_3A_rdms.png
+Images 1-44 are animate (bodies, faces), 45-88 inanimate (natural, artificial).
+n pairs: animate-animate=946, inanimate-inanimate=946, between=1936
+Mean dissimilarity: within=0.956, between=1.054
+Within vs between: t(3826) = -31.12, p = 1.06e-189
+Animate-animate (0.961) vs inanimate-inanimate (0.952): t(1890) = 1.90, p = 0.0575
+Animate-animate vs between: t(2880) = -24.40, p = 1.16e-119
+[saved] figures/fig_3C_dissimilarities.png
+[saved] figures/fig_3D_mds.png
+RDM S1 vs RDM S2: Spearman rho = 0.042, p = 0.00994
+(RDMs CAN be compared across subjects even though voxels can't — the RDM abstracts away from which voxel is which.)
+Neural S1         vs behaviour: Spearman rho = 0.236, p = 1.18e-49
+Neural S2         vs behaviour: Spearman rho = 0.078, p = 1.31e-06
+Neural mean S1+S2 vs behaviour: Spearman rho = 0.220, p = 2.85e-43
+S1 vs behaviour, permutation p = 0.0005
+[saved] figures/fig_4_brain_vs_behaviour.png
+Behaviour: within=0.188, between=0.252, t = -44.46, p = 0
+Target                Behaviour  Neural S1  Neural S2
+Model                                                
+animate / inanimate       0.567      0.450      0.108
+face / body               0.067      0.118      0.049
+human / non-human         0.777     -0.018      0.071
+natural / artificial      0.781     -0.058      0.065
+[saved] figures/fig_bonus_model_rdms.png
+[saved] figures/fig_bonus_model_fit.png
