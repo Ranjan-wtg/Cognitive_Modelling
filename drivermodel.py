@@ -11,8 +11,6 @@ import math
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-# ------------------------------------------------------------- parameters
 def resetParameters():
     global timeStepPerDriftUpdate, startingPositionInLane
     global gaussDeviateMean, gaussDeviateSD, gaussDriveNoiseMean, gaussDriveNoiseSD
@@ -60,7 +58,6 @@ def vehicleUpdateNotSteering():
     return velocityCheck(np.random.normal(gaussDeviateMean, gaussDeviateSD))
 
 
-# ------------------------------------------------------------- helpers
 def drift(pos, duration_ms, locPos, locColor):
     """No steering for duration_ms: one drift update per 50 ms (floored)."""
     nUpdates = math.floor(duration_ms / timeStepPerDriftUpdate)
@@ -94,7 +91,6 @@ def runTrial(nrWordsPerSentence=17, nrSentences=10,
     locPos, locColor = [], []
     trialTime = 0
     pos = startingPositionInLane
-
     # typing speed for THIS trial (sampled once): WPM -> ms per word
     wpm = max(np.random.normal(wordsPerMinuteMean, wordsPerMinuteSD), 1)
     timePerWord = 60000 / wpm
